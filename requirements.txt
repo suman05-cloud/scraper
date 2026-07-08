@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+requests
+scraperai
+openai
+python-dotenv
+lxml
+pydantic

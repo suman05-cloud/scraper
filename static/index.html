@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shopping Cart Assistant & Comparison</title>
+    <!-- Outfit & Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cart-shopping logo-icon"></i>
+                <div class="brand-text">
+                    <h1>ShopGPT</h1>
+                    <span>AI Shopping Guide</span>
+                </div>
+            </div>
+            <div class="sidebar-content">
+                <div class="section-title">Instructions</div>
+                <div class="info-card">
+                    <p>Type what you want to buy, e.g.:</p>
+                    <ul>
+                        <li><i class="fa-solid fa-magnifying-glass"></i> "smartphones under 20k"</li>
+                        <li><i class="fa-solid fa-magnifying-glass"></i> "gaming laptop under 60000"</li>
+                        <li><i class="fa-solid fa-magnifying-glass"></i> "best noise cancelling headphones"</li>
+                    </ul>
+                </div>
+                
+                <div class="section-title">OpenRouter Settings</div>
+                <div class="settings-card">
+                    <div class="setting-item">
+                        <label><i class="fa-solid fa-microchip"></i> Current LLM Model</label>
+                        <div class="value">google/gemma-2-9b-it:free</div>
+                    </div>
+                    <div class="setting-item">
+                        <label><i class="fa-solid fa-key"></i> Key Status</label>
+                        <div id="key-status-indicator" class="status-badge checking">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Checking
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <p>Powered by <strong>ScraperAI</strong> & <strong>OpenRouter</strong></p>
+            </div>
+        </aside>
+
+        <!-- Main Content Split -->
+        <main class="main-content">
+            <!-- Left Panel: Chatbot -->
+            <section class="chat-section">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-comments"></i> Chat Assistant</h2>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>Hello! I am your AI Shopping Assistant. Tell me what product you are looking for, and I will search e-commerce sites, extract prices, and build a comparison suggestion report for you!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <form id="chat-form">
+                        <input type="text" id="query-input" placeholder="Ask for a product, e.g. 'phone under 20k'..." autocomplete="off" required>
+                        <button type="submit" id="submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Panel: Results & Comparison -->
+            <section class="results-section">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-simple"></i> Product Comparison & AI Report</h2>
+                    <span id="data-source-badge" class="source-badge" style="display: none;"></span>
+                </div>
+                <div class="results-placeholder" id="results-placeholder">
+                    <div class="placeholder-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>No Search Active</h3>
+                    <p>Enter a query in the chat assistant to load products and AI report here.</p>
+                </div>
+
+                <div class="results-content" id="results-content" style="display: none;">
+                    <div class="section-title">Products Found</div>
+                    <div class="products-grid" id="products-grid">
+                        <!-- Dynamic Product Cards Go Here -->
+                    </div>
+
+                    <div class="section-title">AI Suggestion & Comparison Report</div>
+                    <div class="ai-report-container glassmorphism">
+                        <div class="ai-report-body" id="ai-report-body">
+                            <!-- Rendered Markdown goes here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script files -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
